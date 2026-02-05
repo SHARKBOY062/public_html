@@ -1,0 +1,373 @@
+<!DOCTYPE html><html><head>
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "qkhj9t5mmz");
+    </script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Pagamento PIX</title>
+    <link href="css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @font-face {
+            font-family: 'Rawline';
+            src: url("fonts/rawline-400.ea42a37247439622.woff2") format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Rawline';
+            src: url("fonts/rawline-600.844a17f0db94d147.woff2") format('woff2');
+            font-weight: 600;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Rawline';
+            src: url("fonts/rawline-700.1c7c76152b40409f.woff2") format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rawline', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            padding-top: 60px;
+            color: #333333;
+            font-size: 16px;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 20px;
+            background-color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            height: 60px;
+        }
+        .logo {
+            width: 140px;
+            height: auto;
+        }
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .header-icon {
+            font-size: 18px;
+            color: #0056b3;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        .payment-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-left: 4px solid #0c326f;
+        }
+        .payment-info h3 {
+            color: #0c326f;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .qr-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #0c326f;
+        }
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .pix-code {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-family: monospace;
+            word-break: break-all;
+            border: 1px dashed #dee2e6;
+        }
+        .copy-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0c326f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .copy-button:hover {
+            background-color: #092555;
+            transform: translateY(-1px);
+        }
+        .timer-container {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        .timer {
+            font-size: 36px;
+            font-weight: 700;
+            color: #dc3545;
+            margin: 15px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .warning-text {
+            font-weight: 600;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+
+        /* Loading screen styles */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0c326f;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .content {
+            display: none;
+        }
+        .footer {
+            background-color: #01205B;
+            color: white;
+            padding: 16px;
+            text-align: center;
+            margin-top: 40px;
+            width: 100%;
+        }
+        .footer-logo {
+            width: 100px;
+            margin: 0 auto 8px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <img alt="Logo da Receita Federal" class="logo" src="images/receitaAzul.svg">
+        <div class="header-icons">
+            <i class="fas fa-search header-icon"></i>
+            <i class="fas fa-question-circle header-icon"></i>
+            <i class="fas fa-adjust header-icon"></i>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <p style="font-size: 18px; color: #333;">Gerando transação PIX...</p>
+    </div>
+
+    <!-- Main Content (initially hidden) -->
+    <div class="content" id="mainContent">
+        <div class="container">
+            <div class="payment-info">
+                <h3>Detalhes do Pagamento</h3>
+                <p><strong>Nome:</strong> LUIZ%20GUSTAVO%20DE%20ASSIS%20FERNANDES</p>
+                <p><strong>CPF:</strong> 149.396.107-13</p>
+                <p><strong>Valor:</strong> R$ 142.83</p>
+            </div>
+
+            <div class="timer-container">
+                <p style="font-weight: 700; font-size: 18px;">ATENÇÃO!</p>
+                <p style="margin: 10px 0;">Tempo restante antes do bloqueio do seu CPF:</p>
+                <div class="timer" id="timer">10:00</div>
+                <p class="warning-text">
+                    Após este prazo, todas as suas chaves PIX serão automaticamente bloqueadas e seu CPF será incluído na lista de restrições da Receita Federal.
+                </p>
+            </div>
+
+            <div class="qr-container">
+                <h3>Escaneie o QR Code PIX</h3>
+                <div id="qrCode" class="qr-code">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOQAAADkCAYAAACIV4iNAAAAAklEQVR4AewaftIAAAx/SURBVO3BQY4cSXAAQffC/P/LLh5DlwQK3UOmVmFmf7DWusLDWusaD2utazysta7xsNa6xsNa6xoPa61rPKy1rvGw1rrGw1rrGg9rrWs8rLWu8bDWusbDWusaD2utazysta7xw4dU/qaKE5WTiknlExWTylRxojJVnKhMFScqJxWTylQxqUwVb6hMFZ9QmSomlb+p4hMPa61rPKy1rvGw1rrGD19W8U0qn6iYVE4qJpWpYlKZKiaVk4pJZaqYKiaVqeKk4g2VN1TeUPmbKr5J5Zse1lrXeFhrXeNhrXWNH36ZyhsVb6icqPymiknlDZU3VD6hMlVMFZPKicpJxYnKVHGi8k0qb1T8poe11jUe1lrXeFhrXeOH/2cqJpWTikllqpgqTlSmihOVqWJSmVROKk5UPlExqUwVU8WkMlWcVPyXPKy1rvGw1rrGw1rrGj/8x1WcVHyTyknFicqJym+qOFGZKiaVqeJE5Y2K/7KHtdY1HtZa13hYa13jh19W8S+pTBUnKlPFGxUnKlPFGxVvqEwqU8Wk8omKNyomlUllqvimips8rLWu8bDWusbDWusaP3yZyr9UMamcqEwVk8pUMalMFZPKVDGpTBWTyonKVHFSMalMFZPKVDGpTBWTylQxqUwVk8qJylRxonKzh7XWNR7WWtd4WGtdw/7g/zCVqWJSOamYVKaKf0llqnhD5aTim1Smim9SmSr+Sx7WWtd4WGtd42GtdQ37gw+oTBWTyjdV/CaVk4pJZao4UZkqTlRuUvGbVKaKSWWqOFH5porf9LDWusbDWusaD2uta/zwZSpTxaQyVbyhMlWcqEwVn1A5UTmpmFSmiqliUvlExYnKVDGpnFScqEwVv6niDZWpYlI5qfjEw1rrGg9rrWs8rLWu8cOHKk5UpooTlZOKSeUTKlPFicpUMam8UfFGxaQyVZyoTBVTxaQyVUwqJypTxRsqU8WkMlV8omJSmSomlW96WGtd42GtdY2HtdY1fviQylRxojJVnFRMKm9UTCpTxaTyiYoTlW+q+CaVqeKkYlKZKiaVk4pPqJxUnKhMFZPKVPFND2utazysta7xsNa6xg+XU/mmipOKSeVEZaqYVKaKN1TeUJkqpoqTihOVN1SmikllUnmjYlKZKk5U3qiYVKaKTzysta7xsNa6xsNa6xo/fJnKScUbFZ9QOamYVL6pYlI5qTipeENlqphUTireqDhRmSreUJlUpopJ5aRiUplUporf9LDWusbDWusaD2uta/zwZRUnKlPFicpUcaIyVXyi4psqJpVJ5UTlpOJEZaqYVCaVqWJSOVGZKiaVk4qp4o2KE5WbPKy1rvGw1rrGw1rrGj98qGJSeUPlpGJSmSpOVL5J5TdVTCpTxScqJpWTikllqnhD5aTiROWkYlI5qbjJw1rrGg9rrWs8rLWuYX/wAZWp4kTlExWTylQxqZxUTConFW+onFRMKlPFGyonFW+oTBUnKicVv0llqnhD5aRiUpkqPvGw1rrGw1rrGg9rrWvYH/wilaniRGWqmFSmiknlExWTyknFGypTxaTyiYpJ5aTiROWkYlKZKk5UpooTlZOKE5U3KiaVqeKbHtZa13hYa13jYa11DfuDv0hlqphUPlFxojJVTConFZPKVPFNKlPFGyonFScqU8UnVKaKT6i8UfGGylTxmx7WWtd4WGtd42GtdY0fPqQyVXxTxSdUpoqTiknlpGJSmSomlanipGJSOan4m1TeqPiEyknFpPKGylQxqUwV3/Sw1rrGw1rrGg9rrWv88GUqU8VUMamcqLxRcaLymypOKk5UTipOVKaKN1Q+UTGpnKi8UXGiMlV8QmWq+E0Pa61rPKy1rvGw1rqG/cEXqUwVJyonFX+TyicqJpVPVEwqU8UbKlPFJ1ROKiaVqeINlZOKSeVvqvjEw1rrGg9rrWs8rLWuYX/wD6n8TRWTym+qmFSmiknlN1VMKlPFv6RyUjGpfFPFpDJV/KaHtdY1HtZa13hYa13jhw+pTBWTylRxUvGGyicqfpPKVDGpTBWTylTxhsqk8k0qb1RMKlPFpPJGxRsqJxWTyknFJx7WWtd4WGtd42GtdY0fPlQxqUwVk8obKlPFGxUnKm9UTConFScVn1CZKt6omFSmijcqJpU3VE5U3lCZKt5QmSomlW96WGtd42GtdY2HtdY1fviyim+q+ITKVPFGxUnFN6m8UfFGxaQyVUwqJxWTylQxqUwVJyqfqHhD5URlqvimh7XWNR7WWtd4WGtdw/7gL1L5myomlaliUjmp+ITKScWk8i9VnKi8UXGi8i9VnKicVHziYa11jYe11jUe1lrX+OHLVKaKT1RMKicVk8pUMamcVEwqU8WkMlVMFScqU8WJylRxojJVTCqTylQxVUwqU8WkMlVMFScqJxWTyv8lD2utazysta7xsNa6xg8fUpkqJpWTihOVqWJSmVSmikllqphU3lCZKk5UpooTlanim1SmikllUpkqPqFyUnFSMam8UTGpnFT8poe11jUe1lrXeFhrXcP+4C9SeaPiDZWpYlKZKk5UTipOVKaKT6hMFZPKVHGiMlWcqJxUnKh8ouINlZOKSeWkYlKZKj7xsNa6xsNa6xoPa61r/PAhlU9UnKhMFScVk8obKt9UMalMFScqU8UnVN5QmSpOVKaKqWJSmSpOVD5RcVIxqZxUfNPDWusaD2utazysta5hf/AfpjJVTCpTxaQyVZyoTBVvqLxRMam8UfEJlaniDZWTijdUTiomlaliUjmp+KaHtdY1HtZa13hYa13D/uADKm9UnKicVEwqJxWTylQxqfymihOVqeJEZar4JpXfVPEJlaliUjmpmFROKiaVqeITD2utazysta7xsNa6xg9fVnGi8kbFGxWTylRxUjGpTBWTyhsqU8WJyknFpPJGxUnFGypvqEwVk8pJxUnFicpU8S89rLWu8bDWusbDWusaP3yo4psqJpU3VKaKE5VPVLyh8kbFpHJScaLyhspUMamcVJyo/E0qU8UbKr/pYa11jYe11jUe1lrX+OHLVN6oOKl4Q+WNikllqjhROamYKk4qJpU3VKaKqWJSmSqmipOKSeVE5TepnFScqEwVJxXf9LDWusbDWusaD2uta9gffEBlqphUTiomlTcq/iWVqWJSmSomlanim1ROKiaVk4rfpHJSMalMFZPKJyomlanimx7WWtd4WGtd42GtdQ37gw+oTBVvqEwVv0llqjhRmSpOVN6omFQ+UXGiMlX8TSpvVLyh8kbFpPJGxTc9rLWu8bDWusbDWusa9gdfpDJVvKFyUnGiMlV8QuWNiknlpOINlZOKT6hMFZ9QmSpOVE4qJpVPVJyoTBW/6WGtdY2HtdY1HtZa17A/+CKVNyq+SeWNikllqnhDZao4UTmpOFGZKiaVNyomld9U8YbKVDGpTBUnKlPFicpJxSce1lrXeFhrXeNhrXUN+4MPqLxR8YbKVDGpTBWTyhsVJypTxYnKVHGi8psqTlROKiaVqeJE5Y2KSeVfqvhND2utazysta7xsNa6xg8fqvhNFd9UMalMKt9UcaLyRsUbKm9UnKhMFScqb1RMKlPFpDJVvKHyhspU8U0Pa61rPKy1rvGw1rrGDx9S+ZsqpoqTikllqjhRmSo+oXJSMamcqEwVJypvVEwVk8pJxRsqU8UnVKaKk4o3VKaKTzysta7xsNa6xsNa6xo/fFnFN6mcqEwVk8pUMam8oTJVTConFZPKJyq+qeKNiknlRGWqmComlU9UfELlpOKbHtZa13hYa13jYa11jR9+mcobFZ9QmSreqJhUpopJ5RMVk8qJyt+kMlVMKlPFpDJVnKhMFScqk8onVKaKv+lhrXWNh7XWNR7WWtf4Yf0vKicqJxWTyqTyiYpJZar4hMqJyonKVDGpTBVTxaTyRsUbKlPFGypTxSce1lrXeFhrXeNhrXWNH/6fq5hUTiomlZOKE5VPVLyhMlVMFZPKVHGiMqlMFScqJxUnKicVJyonFb/pYa11jYe11jUe1lrX+OGXVfymim+qmFQmlaniDZWTikllUpkqflPFpDJVfFPFpHKiMlW8UfGGym96WGtd42GtdY2HtdY1fvgylb9JZap4Q+UTKlPFpDJVTCqTylRxojJVvKEyVUwqJypTxRsqU8UnVH5TxaTyTQ9rrWs8rLWu8bDWuob9wVrrCg9rrWs8rLWu8bDWusbDWusaD2utazysta7xsNa6xsNa6xoPa61rPKy1rvGw1rrGw1rrGg9rrWs8rLWu8bDWusb/AMw79+rS3UyqAAAAAElFTkSuQmCC" alt="QR Code PIX" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+            </div>
+
+            <div style="margin: 20px 0;">
+                <p style="margin-bottom: 10px; font-weight: 600;">Ou copie o código PIX:</p>
+                <div id="pixCode" class="pix-code">
+                    00020126870014br.gov.bcb.pix2565pix.primepag.com.br/qr/v3/at/e975a9f7-d08b-4f45-962a-830a270b973e5204000053039865802BR5925PAGAMENTO SEGURO INTERMED6006SOBRAL62070503***63041DF1
+                </div>
+                <button onclick="copyPixCode()" class="copy-button">
+                    <i class="fas fa-copy"></i>
+                    Copiar código PIX
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <img src="https://www.enat.receita.economia.gov.br/pt-br/area_nacional/noticias/logo-rfb/image_preview" alt="Receita Federal Logo" class="footer-logo">
+        <p>© 2025 Receita Federal do Brasil. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                let transactionId = 'b76c2f4b-aef9-4e54-b0cc-2fa647d761b8';
+                let checkInterval;
+
+                // Timer functionality
+                let timeLeft = 10 * 60; // 10 minutes in seconds
+                const timerDisplay = document.getElementById('timer');
+
+                const countdown = setInterval(() => {
+                    const minutes = Math.floor(timeLeft / 60);
+                    const seconds = timeLeft % 60;
+                    timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(countdown);
+                        clearInterval(checkInterval);
+                        timerDisplay.textContent = "00:00";
+                        alert("Tempo expirado! Seu CPF foi bloqueado para operações PIX.");
+                        window.location.href = '/';
+                    }
+                    timeLeft--;
+                }, 1000);
+
+                function checkPaymentStatus() {
+                    console.log('Verificando status do pagamento:', transactionId);
+                    fetch(`/check-payment-status/${transactionId}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log('Resposta do status do pagamento:', data);
+
+                            if (data.status === 'completed' || data.original_status === 'APPROVED' || data.original_status === 'PAID') {
+                                console.log('Pagamento aprovado, redirecionando imediatamente...');
+                                // Store user data first
+                                const userData = {
+                                    nome: 'LUIZ%20GUSTAVO%20DE%20ASSIS%20FERNANDES',
+                                    cpf: '149.396.107-13'
+                                };
+                                localStorage.setItem('userData', JSON.stringify(userData));
+
+                                // Clear intervals immediately
+                                clearInterval(checkInterval);
+                                clearInterval(countdown);
+
+                                // Force immediate redirect
+                                window.location.replace('/obrigado');
+                                return; // Exit the function immediately
+                            }
+                            console.log('Pagamento ainda pendente. Status:', data.original_status);
+                        })
+                        .catch(error => {
+                            console.error('Erro ao verificar status:', error);
+                        });
+                }
+
+                // Check status more frequently - every 1 second
+                checkInterval = setInterval(checkPaymentStatus, 1000);
+
+                // Initial check
+                checkPaymentStatus();
+
+                // Show content and hide loading screen after a short delay
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                }, 1500);
+
+                // Copy PIX code functionality
+                window.copyPixCode = function() {
+                    const pixCode = document.getElementById('pixCode').textContent.trim();
+                    const copyButton = document.querySelector('.copy-button');
+
+                    navigator.clipboard.writeText(pixCode).then(
+                        function() {
+                            copyButton.innerHTML = '<i class="fas fa-check"></i> Código Copiado!';
+                            copyButton.style.backgroundColor = '#28a745';
+                            setTimeout(() => {
+                                copyButton.innerHTML = '<i class="fas fa-copy"></i> Copiar código PIX';
+                                copyButton.style.backgroundColor = '#0c326f';
+                            }, 2000);
+                        },
+                        function(err) {
+                            console.error('Erro ao copiar:', err);
+                            copyButton.innerHTML = '<i class="fas fa-times"></i> Erro ao copiar';
+                            copyButton.style.backgroundColor = '#dc3545';
+                        }
+                    );
+                }
+            });
+        </script>
+
+</body></html>

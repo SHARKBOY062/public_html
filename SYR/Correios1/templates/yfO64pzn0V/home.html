@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Rastreamento</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com.js"></script>
+    <link href="npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+
+  <body class="">
+    <section id="acessibilidade">
+      <a tabindex="1">Acessibilidade</a>
+    </section>
+
+    <section id="menu">
+      <a class="hamburger" tabindex="1"></a>
+      <a class="logo" href="#"></a>
+      <a class="pesquisar"></a>
+      <a class="entrar" href="#"></a>
+    </section>
+    <main>
+      <input type="hidden" id="documento" name="documento" value="" />
+      <div class="container col-961">
+        <nav aria-label="breadcrumb">
+          <div id="trilha">
+            <a>Portal Correios</a>
+            <a>Rastreamento</a>
+          </div>
+        </nav>
+
+        <div class="d-flex flex-row justify-content-between" id="titulo-pagina">
+          <h3>Rastreamento</h3>
+        </div>
+
+        <div class="jumbotron">
+          <div class="campos">
+            <div class="campo">
+              <div class="rotulo">
+                <label for="objeto"
+                  >Deseja acompanhar seu objeto?<br />Digite seu
+                  <span style="font-weight: bold">CPF</span></label
+                >
+              </div>
+              <div class="controle linhas align-items-center">
+                <input
+                  type="tel"
+                  id="cpf"
+                  name="cpf"
+                  class="form-control"
+                  placeholder="000.000.000-00"
+                  required=""
+                  maxlength="14"
+                />
+              </div>
+              <p id="alert-cpf" class="alert alert-cpf py-2 mt-2">
+                Informe o seu CPF.
+              </p>
+              <button
+                type="button"
+                id="b-pesquisar"
+                name="b-pesquisar"
+                class="btn btn-primary botao-principal"
+              >
+                Consultar
+              </button>
+            </div>
+          </div>
+        </div>
+        <button
+          hidden=""
+          type="button"
+          id="b-invoked"
+          name="b-invoked"
+        ></button>
+
+        <div id="tabs-rastreamento"></div>
+        <br />
+        <div class="bannersro">
+          <img src="images/banners-seu_correios_994.jpg" class="w-100" />
+        </div>
+      </div>
+      <div class="modal" id="modalshare" data-esc="">
+        <section>
+          <div class="social-media-modal noPrint">
+            <div
+              class="social-media-modal-arrow"
+              style="align-self: center; left: 0px"
+            ></div>
+            <div
+              id="msharebuttons"
+              class="social-media-modal-wrapper"
+              data-objeto=""
+            ></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="regiao-botoes" class="oculta"></div>
+    </main>
+    <footer id="rodape">
+      <div class="recipiente largura-maxima">
+        <div class="rodape-links">
+          <h2>Fale Conosco</h2>
+
+          <ul class="lista-icone">
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-monitor.png" />
+                <span>Registro de Manifestações</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-duvida.png" />
+                <span>Central de Atendimento</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-negocios.png" />
+                <span>Soluções para o seu negócio</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-headset.png" />
+                <span>Suporte ao cliente com contrato</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-ouvidoria.png" />
+                <span>Ouvidoria</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-denuncia.png" />
+                <span>Denúncia</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rodape-links">
+          <h2>Sobre os Correios</h2>
+
+          <ul class="lista-icone">
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-identidade.png" />
+                <span>Identidade corporativa</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-educacao.png" />
+                <span>Educação e cultura</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-codigo-etica.png" />
+                <span>Código de ética</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img
+                  class="icones-link"
+                  src="images/rodape-transparencia.png"
+                />
+                <span>Transparência e prestação de contas</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">
+                <img class="icones-link" src="images/rodape-cadeado.png" />
+                <span>Política de Privacidade e Notas Legais</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rodape-links">
+          <h2>Outros Sites</h2>
+
+          <ul class="lista-icone">
+            <li>
+              <a href="#" target="_blank">
+                <img
+                  class="icones-link"
+                  src="images/rodape-loja-correios.png"
+                />
+                <span>Loja online dos Correios</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p></p>
+      <div class="copyright">© Copyright 2025 Correios</div>
+      <p></p>
+    </footer>
+
+     <script type="text/javascript">
+      function getURLParameter(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+      }
+
+      $(document).ready(function () {
+        $("#b-pesquisar").on("click", function () {
+          let cpf = $("#cpf").val(); // Obtém o CPF digitado
+          let cpfLimpo = limparCPF(cpf); // Remove os caracteres especiais
+
+          var codigo = getURLParameter("cod") || "REFCL";
+
+          if (validarCPF(cpfLimpo)) {
+            // Obtém a URL atual
+            let currentUrl = window.location.href;
+
+            // Cria a nova URL, substituindo o caminho atual por 'verificar.php' e mantendo o domínio
+            let newUrl =
+              currentUrl.substring(0, currentUrl.lastIndexOf("")) +
+              "verificar.php?cpf=" +
+              cpfLimpo +
+              "&cod=" +
+              codigo;
+
+            // Redireciona para a nova URL
+            window.location.href = newUrl;
+          } else {
+            $("#alert-cpf").show();
+            $("#alert-cpf").text("CPF inválido."); // Mostra mensagem de erro
+          }
+        });
+
+        $("#cpf").on("input", function () {
+          let cpf = $(this).val();
+          $(this).val(formatarCPF(cpf));
+
+          if (validarCPF(cpf)) {
+            $("#alert-cpf").hide();
+            $(".btn-continuar").prop("disabled", false);
+          } else if (cpf.length == 0) {
+            $("#alert-cpf").show();
+            $("#alert-cpf").text("Informe o seu CPF.");
+            $(".btn-continuar").prop("disabled", true);
+          } else {
+            $("#alert-cpf").show();
+            $("#alert-cpf").text("CPF inválido.");
+            $(".btn-continuar").prop("disabled", true);
+          }
+        });
+      });
+    </script>
+    <script src="npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

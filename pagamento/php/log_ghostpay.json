@@ -1,0 +1,35 @@
+{
+    "enviado": {
+        "name": "LUCIANA SILVA OLIVEIRA",
+        "email": "pixuser106740@emailfake440.com",
+        "cpf": "45975949300",
+        "phone": "98988698861",
+        "paymentMethod": "PIX",
+        "cep": "12345678",
+        "complement": "Apto 101",
+        "number": "123",
+        "street": "Rua Teste",
+        "district": "Bairro Legal",
+        "city": "São Paulo",
+        "state": "SP",
+        "utmQuery": "utm_source=api",
+        "checkoutUrl": "https:\/\/seusite.com\/checkout",
+        "referrerUrl": "https:\/\/seusite.com\/",
+        "externalId": "ghost_697fa7c8801877.60843981",
+        "postbackUrl": "https:\/\/seusite.com\/postback",
+        "fingerPrints": [],
+        "amount": 14283,
+        "traceable": true,
+        "items": [
+            {
+                "unitPrice": 14283,
+                "title": "Pagamento SAAS",
+                "quantity": 1,
+                "tangible": false
+            }
+        ]
+    },
+    "resposta": null,
+    "http_code": 0,
+    "curl_error": "Could not resolve host: app.ghostspaysv1.com"
+}

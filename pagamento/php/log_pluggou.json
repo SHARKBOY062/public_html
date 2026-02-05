@@ -1,0 +1,26 @@
+{
+    "enviado": {
+        "payment_method": "pix",
+        "amount": 14283,
+        "buyer": {
+            "buyer_name": "NICOLAU PAULO DOS SANTOS",
+            "buyer_document": "98718533515",
+            "buyer_phone": "73998039079"
+        }
+    },
+    "resposta": {
+        "success": true,
+        "message": "Pagamento criado com sucesso!",
+        "data": {
+            "id": "b0725a61-82b6-45bb-ae78-70cd68a7abf2",
+            "amount": 14283,
+            "platform_tax": 1040,
+            "liquid_amount": 13243,
+            "pix": {
+                "emv": "00020101021226940014br.gov.bcb.pix2572qrcode.somossimpay.com.br\/v2\/qr\/cob\/413b7f55-1e42-4250-98cb-6081b2b577335204000053039865802BR5921MARKETPLACE PAGO LTDA6009SAO PAULO62070503***6304F6EB"
+            }
+        }
+    },
+    "http_code": 201,
+    "curl_error": ""
+}

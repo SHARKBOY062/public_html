@@ -1,0 +1,336 @@
+:root {
+            --cor_principal_checkout: #e63888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+
+        #box_pix_checkout {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #box_pix_checkout .pix {
+            width: 100%;
+            max-width: 330px;
+            padding: 5px;
+        }
+
+        #box_pix_checkout.erro .pix {
+            display: none;
+        }
+
+        #box_pix_checkout .erro_pix {
+            display: none;
+        }
+
+        #box_pix_checkout.erro .erro_pix {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #box_pix_checkout.erro .erro_pix h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        #box_pix_checkout .pix .bottom {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-direction: column;
+            width: 100%;
+            padding: 10px;
+        }
+
+        #box_pix_checkout .pix input {
+            background: none;  /* Remove o fundo padrão */
+            border: none;      /* Remove as bordas do input */
+            color: #333;       /* Define a cor do texto */
+            font-size: 18px;   /* Ajusta o tamanho da fonte */
+            font-family: Arial, sans-serif; /* Define a fonte (ou outra de sua escolha) */
+            padding: 0;        /* Remove o padding */
+            width: 100%;       /* Faz o input ter a largura total disponível */
+            text-align: center; /* Alinha o texto ao centro */
+            cursor: default;   /* Remove o cursor de texto */
+            outline: none;     /* Remove a borda de foco, se necessário */
+        }
+        
+        .input-pix {
+            background: none;  /* Remove o fundo padrão */
+            border: none;      /* Remove as bordas do input */
+            color: #333;       /* Define a cor do texto */
+            font-size: 18px;   /* Ajusta o tamanho da fonte */
+            font-family: Arial, sans-serif; /* Define a fonte (ou outra de sua escolha) */
+            padding: 0;        /* Remove o padding */
+            width: 100%;       /* Faz o input ter a largura total disponível */
+            text-align: center; /* Alinha o texto ao centro */
+            cursor: default;   /* Remove o cursor de texto */
+            outline: none;     /* Remove a borda de foco, se necessário */
+        }
+        
+        .input-pix[readonly] {
+            background-color: #f4f4f4;  /* Pode dar uma cor de fundo diferente quando estiver em readonly */
+            color: #555;                 /* Cor do texto em modo readonly */
+        }
+        
+        #box_pix_checkout .pix .btn_copiar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            background-color: var(--cor_principal_checkout);
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #box_pix_checkout .pix .btn_copiar p {
+            font-size: 20px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        @font-face {
+            font-family: 'Rawline';
+            src: url("fonts/rawline-400.ea42a37247439622.woff2") format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Rawline';
+            src: url("fonts/rawline-600.844a17f0db94d147.woff2") format('woff2');
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Rawline';
+            src: url("fonts/rawline-700.1c7c76152b40409f.woff2") format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rawline', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding-top: 60px;
+            color: #333333;
+            font-size: 16px;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 20px;
+            background-color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: 60px;
+        }
+
+        .logo {
+            width: 140px;
+            height: auto;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icon {
+            font-size: 18px;
+            color: #0056b3;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .payment-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-left: 4px solid #0c326f;
+        }
+
+        .payment-info h3 {
+            color: #0c326f;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .qr-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #0c326f;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .pix-code {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-family: monospace;
+            word-break: break-all;
+            border: 1px dashed #dee2e6;
+        }
+
+        .copy-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0c326f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .copy-button:hover {
+            background-color: #092555;
+            transform: translateY(-1px);
+        }
+
+        .timer-container {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        .timer {
+            font-size: 36px;
+            font-weight: 700;
+            color: #dc3545;
+            margin: 15px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .warning-text {
+            font-weight: 600;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+            }
+        }
+
+        /* Loading screen styles */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0c326f;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .content {
+            display: none;
+        }
+
+        .footer {
+            background-color: #01205B;
+            color: white;
+            padding: 16px;
+            text-align: center;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .footer-logo {
+            width: 100px;
+            margin: 0 auto 8px;
+            display: block;
+        }

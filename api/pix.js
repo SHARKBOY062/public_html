@@ -2,6 +2,7 @@
 // Vercel Serverless Function (Node.js)
 // POST: cria transação PIX
 // GET: consulta status (tentativas de endpoint comuns)
+// Auth: ENV (preferencial) OU headers X-Auth-Key / X-Secret-Key (fallback)
 
 function setCors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -19,15 +20,13 @@ function onlyDigits(v) {
 }
 
 async function readJson(req) {
-  // Vercel geralmente já entrega req.body parseado em JSON.
-  // Mas vamos ser à prova de “content-type estranho”.
   if (req.body && typeof req.body === "object") return req.body;
 
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const raw = Buffer.concat(chunks).toString("utf8");
-
   if (!raw) return {};
+
   try {
     return JSON.parse(raw);
   } catch {
@@ -35,27 +34,35 @@ async function readJson(req) {
   }
 }
 
-async function makeBsxnexRequest(endpoint, method = "GET", data = null) {
+// Pega credenciais do ENV (preferido) ou headers (fallback)
+function getCreds(req) {
+  const envAuth = process.env.BSXNEX_AUTH_KEY || "";
+  const envSecret = process.env.BSXNEX_SECRET_KEY || "";
+
+  const hdrAuth = String(req.headers["x-auth-key"] || req.headers["X-Auth-Key"] || "").trim();
+  const hdrSecret = String(req.headers["x-secret-key"] || req.headers["X-Secret-Key"] || "").trim();
+
+  return {
+    auth: envAuth || hdrAuth,
+    secret: envSecret || hdrSecret,
+    from: envAuth && envSecret ? "env" : (hdrAuth && hdrSecret ? "headers" : "none"),
+  };
+}
+
+async function makeBsxnexRequest(req, endpoint, method = "GET", data = null) {
   const API_URL = (process.env.BSXNEX_API_URL || "https://bsxnex.live/api").replace(/\/$/, "");
-  const AUTH = process.env.BSXNEX_AUTH_KEY || "";
-  const SECRET = process.env.BSXNEX_SECRET_KEY || "";
+  const { auth, secret } = getCreds(req);
 
   const url = `${API_URL}${endpoint}`;
 
   const headers = {
     "Content-Type": "application/json",
-    "X-Auth-Key": AUTH,
-    "X-Secret-Key": SECRET,
+    "X-Auth-Key": auth,
+    "X-Secret-Key": secret,
   };
 
-  const opts = {
-    method,
-    headers,
-  };
-
-  if (data !== null) {
-    opts.body = JSON.stringify(data);
-  }
+  const opts = { method, headers };
+  if (data !== null) opts.body = JSON.stringify(data);
 
   let resp;
   let text;
@@ -85,16 +92,17 @@ async function makeBsxnexRequest(endpoint, method = "GET", data = null) {
 export default async function handler(req, res) {
   setCors(res);
 
-  // Preflight
   if (req.method === "OPTIONS") {
     res.status(200).end();
     return;
   }
 
-  const AUTH = process.env.BSXNEX_AUTH_KEY || "";
-  const SECRET = process.env.BSXNEX_SECRET_KEY || "";
-  if (!AUTH || !SECRET) {
-    res.status(500).json({ error: "Credenciais BSXNEX não configuradas (env vars)." });
+  const creds = getCreds(req);
+  if (!creds.auth || !creds.secret) {
+    res.status(500).json({
+      error: "Credenciais BSXNEX não configuradas (env vars) e não enviadas via headers.",
+      hint: "Envie headers X-Auth-Key e X-Secret-Key ou configure BSXNEX_AUTH_KEY/BSXNEX_SECRET_KEY na Vercel.",
+    });
     return;
   }
 
@@ -104,21 +112,18 @@ export default async function handler(req, res) {
     const externalId = req.query?.external_id ? sanitizeInput(req.query.external_id) : "";
 
     if (transactionId > 0) {
-      // Você não informou endpoint oficial de consulta.
-      // Tentativas comuns:
-      const try1 = await makeBsxnexRequest(`/transaction/${transactionId}`, "GET");
+      const try1 = await makeBsxnexRequest(req, `/transaction/${transactionId}`, "GET");
       if (try1.ok && try1.data) {
         res.status(200).json(try1.data);
         return;
       }
 
-      const try2 = await makeBsxnexRequest(`/transaction/pix/${transactionId}`, "GET");
+      const try2 = await makeBsxnexRequest(req, `/transaction/pix/${transactionId}`, "GET");
       if (try2.ok && try2.data) {
         res.status(200).json(try2.data);
         return;
       }
 
-      // fallback
       res.status(200).json({
         transaction_id: transactionId,
         status: "pendente",
@@ -167,7 +172,6 @@ export default async function handler(req, res) {
       return;
     }
 
-    // Aceita "49,90" / "49.90" / 49.9
     if (typeof amountRaw === "string") amountRaw = amountRaw.replace(",", ".");
     const amount = Number(amountRaw);
 
@@ -184,9 +188,10 @@ export default async function handler(req, res) {
       ...(externalId ? { external_id: externalId } : {}),
     };
 
-    const r = await makeBsxnexRequest("/transaction/pix", "POST", payload);
+    const r = await makeBsxnexRequest(req, "/transaction/pix", "POST", payload);
 
-    // Log leve (aparece nos logs da Vercel)
+    // Logs na Vercel
+    console.log("Auth source:", creds.from);
     console.log("BSXNEX payload:", payload);
     console.log("BSXNEX http:", r.http);
     console.log("BSXNEX raw:", r.raw);
@@ -208,7 +213,6 @@ export default async function handler(req, res) {
       return;
     }
 
-    // Formato compatível com seu frontend (igual ao que você usava no PHP)
     const formatted = {
       id: r.data.transaction_id ?? null,
       transaction_id: r.data.transaction_id ?? null,
